@@ -267,6 +267,26 @@
     animation: fade 1s 1.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
   }
 
+  .page-link {
+    display: inline-block;
+    margin-top: 18px;
+    color: #cbd5ff;
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-decoration: none;
+    text-transform: uppercase;
+    border-bottom: 1px solid rgba(203, 213, 255, 0.35);
+    padding-bottom: 5px;
+    animation: fade 1s 1.55s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  .page-link:hover,
+  .page-link:focus-visible {
+    color: #67e8f9;
+    border-bottom-color: #67e8f9;
+  }
+
   @keyframes fade {
     from { opacity: 0; transform: translateY(8px); }
     to   { opacity: 1; transform: translateY(0); }
@@ -306,6 +326,7 @@
 
     <p class="tagline">First light in a brand-new folder.</p>
     <p class="foot">hello-world · index.html · no dependencies</p>
+    <a class="page-link" href="about.html">Explore the next page →</a>
   </main>
 
   <script>

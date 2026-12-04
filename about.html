@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A second page in the Hello, World. project.">
+  <title>Beyond Hello</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #06070b;
+      --ink: #f8fafc;
+      --muted: #9ca3b8;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(124, 58, 237, 0.24), transparent 32rem),
+        radial-gradient(circle at 80% 75%, rgba(8, 145, 178, 0.22), transparent 30rem),
+        var(--bg);
+      color: var(--ink);
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+      text-align: center;
+    }
+
+    main {
+      width: min(680px, calc(100% - 48px));
+      padding: 48px 24px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      margin-bottom: 24px;
+      color: #67e8f9;
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 10.5px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: "Instrument Serif", Georgia, "Times New Roman", serif;
+      font-size: clamp(3.8rem, 12vw, 8rem);
+      font-weight: 400;
+      line-height: 0.95;
+      letter-spacing: -0.03em;
+    }
+
+    p {
+      max-width: 500px;
+      margin: 28px auto 0;
+      color: var(--muted);
+      font-size: clamp(1rem, 2vw, 1.15rem);
+      line-height: 1.7;
+    }
+
+    .rule {
+      width: min(62vw, 430px);
+      height: 1px;
+      margin: 34px auto 0;
+      background: linear-gradient(90deg, transparent, #a5b4fc, #67e8f9, transparent);
+    }
+
+    a {
+      display: inline-block;
+      margin-top: 36px;
+      color: #cbd5ff;
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-decoration: none;
+      text-transform: uppercase;
+      border-bottom: 1px solid rgba(203, 213, 255, 0.35);
+      padding-bottom: 5px;
+    }
+
+    a:hover,
+    a:focus-visible {
+      color: #67e8f9;
+      border-bottom-color: #67e8f9;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <span class="eyebrow">Page 02 / The Next Step</span>
+    <h1>Beyond Hello.</h1>
+    <div class="rule" aria-hidden="true"></div>
+    <p>This is a fresh page in the same project. Use the link below to return to the original page.</p>
+    <a href="index.html">← Back to Hello, World.</a>
+  </main>
+</body>
+</html>
