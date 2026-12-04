@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Hello, World. — first light in a brand-new folder.">
+<title>Hello, World.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #06070b;
+    --ink: #f8fafc;
+    --muted: #8b93a7;
+    --x: 50vw;
+    --y: 38vh;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body { height: 100%; }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* ---------- backdrop ---------- */
+  .aurora {
+    position: fixed;
+    inset: -20vmax;
+    z-index: 0;
+    filter: blur(90px);
+    opacity: 0.5;
+    pointer-events: none;
+  }
+
+  .aurora span {
+    position: absolute;
+    border-radius: 50%;
+    mix-blend-mode: screen;
+    animation: drift 26s ease-in-out infinite alternate;
+  }
+
+  .a1 {
+    width: 55vmax; height: 55vmax;
+    left: 4%; top: 12%;
+    background: radial-gradient(circle at 30% 30%, #7c3aed, transparent 65%);
+  }
+
+  .a2 {
+    width: 52vmax; height: 52vmax;
+    right: 0%; top: 0%;
+    background: radial-gradient(circle at 60% 40%, #0891b2, transparent 65%);
+    animation-duration: 34s;
+    animation-delay: -9s;
+  }
+
+  .a3 {
+    width: 46vmax; height: 46vmax;
+    left: 34%; bottom: -14%;
+    background: radial-gradient(circle at 50% 50%, #db2777, transparent 65%);
+    animation-duration: 40s;
+    animation-delay: -18s;
+    opacity: 0.75;
+  }
+
+  @keyframes drift {
+    from { transform: translate3d(-4%, -3%, 0) scale(1); }
+    to   { transform: translate3d(6%, 5%, 0) scale(1.14); }
+  }
+
+  #spot {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: radial-gradient(
+      560px circle at var(--x) var(--y),
+      rgba(139, 92, 246, 0.16),
+      rgba(34, 211, 238, 0.06) 40%,
+      transparent 66%
+    );
+  }
+
+  .vignette {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: radial-gradient(120% 90% at 50% 42%, transparent 38%, rgba(0, 0, 0, 0.6) 100%);
+  }
+
+  .dust {
+    position: fixed;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  .dust i {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    border-radius: 50%;
+    background: #e0e7ff;
+    opacity: 0;
+    animation: twinkle var(--dur, 6s) var(--delay, 0s) ease-in-out infinite;
+  }
+
+  .dust i:nth-child(3n) { background: #a5f3fc; }
+  .dust i:nth-child(4n) { background: #f5d0fe; }
+
+  @keyframes twinkle {
+    0%, 100% { opacity: 0; transform: translateY(0); }
+    50%      { opacity: var(--o, 0.55); transform: translateY(-6px); }
+  }
+
+  .noise {
+    position: fixed;
+    inset: 0;
+    z-index: 4;
+    pointer-events: none;
+    opacity: 0.045;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* ---------- content ---------- */
+  main {
+    position: relative;
+    z-index: 3;
+    width: 100%;
+    padding: 32px 24px;
+    text-align: center;
+  }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 7px 15px 7px 12px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.035);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: #a7b0c4;
+    animation: fade 0.9s 0.05s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #34d399;
+    box-shadow: 0 0 10px #34d399, 0 0 22px rgba(52, 211, 153, 0.5);
+    animation: pulse 2.4s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50%      { opacity: 0.45; transform: scale(0.82); }
+  }
+
+  h1 {
+    margin: 26px 0 0;
+    font-family: "Instrument Serif", "Playfair Display", Georgia, "Times New Roman", serif;
+    font-weight: 400;
+    font-size: clamp(3.4rem, 13.5vw, 10rem);
+    line-height: 0.92;
+    letter-spacing: -0.032em;
+    color: #f8fafc;
+  }
+
+  /* iridescent fill */
+  @supports ((-webkit-background-clip: text) or (background-clip: text)) {
+    h1 {
+      color: transparent;
+      background-image: linear-gradient(
+        100deg,
+        #ffffff 0%,
+        #e0e7ff 16%,
+        #a5b4fc 32%,
+        #67e8f9 46%,
+        #ddd6fe 60%,
+        #ffffff 76%,
+        #e0e7ff 100%
+      );
+      background-size: 240% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      animation: sheen 9s linear infinite;
+    }
+
+    @keyframes sheen {
+      from { background-position: 0% center; }
+      to   { background-position: 240% center; }
+    }
+  }
+
+  h1 span {
+    display: inline-block;
+    will-change: transform, opacity, filter;
+    animation: rise 0.95s var(--d, 0s) cubic-bezier(0.19, 0.8, 0.22, 1) both;
+  }
+
+  h1 .it { font-style: italic; }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(0.32em) scale(0.97);
+      filter: blur(14px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      filter: blur(0);
+    }
+  }
+
+  .rule {
+    width: min(62vw, 430px);
+    height: 1px;
+    margin: 34px auto 0;
+    background: linear-gradient(90deg, transparent, rgba(165, 180, 252, 0.85), rgba(103, 232, 249, 0.85), transparent);
+    box-shadow: 0 0 22px rgba(139, 92, 246, 0.4);
+    transform: scaleX(0);
+    transform-origin: center;
+    animation: grow 1.5s 0.95s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+  }
+
+  @keyframes grow {
+    to { transform: scaleX(1); }
+  }
+
+  .tagline {
+    margin: 22px 0 0;
+    font-size: clamp(0.9rem, 1.6vw, 1.02rem);
+    font-style: italic;
+    letter-spacing: 0.01em;
+    color: var(--muted);
+    animation: fade 1s 1.25s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  .foot {
+    margin: 46px 0 0;
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 10px;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: #5b6478;
+    animation: fade 1s 1.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  @keyframes fade {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition: none !important;
+    }
+    h1, h1 span { opacity: 1 !important; transform: none !important; filter: none !important; }
+    .rule { transform: scaleX(1); }
+  }
+</style>
+</head>
+<body>
+  <div class="aurora" aria-hidden="true">
+    <span class="a1"></span>
+    <span class="a2"></span>
+    <span class="a3"></span>
+  </div>
+
+  <div id="spot" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+  <div class="dust" id="dust" aria-hidden="true"></div>
+  <div class="noise" aria-hidden="true"></div>
+
+  <main>
+    <div class="pill"><span class="dot"></span>system online</div>
+
+    <h1 aria-label="Hello, World.">
+      <span style="--d:.20s">H</span><span style="--d:.245s">e</span><span style="--d:.29s">l</span><span style="--d:.335s">l</span><span style="--d:.38s">o</span><span style="--d:.425s">,</span><span style="--d:.47s">&nbsp;</span><span style="--d:.515s">W</span><span style="--d:.56s">o</span><span style="--d:.605s">r</span><span style="--d:.65s">l</span><span style="--d:.695s">d</span><span class="it" style="--d:.74s">.</span>
+    </h1>
+
+    <div class="rule" aria-hidden="true"></div>
+
+    <p class="tagline">First light in a brand-new folder.</p>
+    <p class="foot">hello-world · index.html · no dependencies</p>
+  </main>
+
+  <script>
+    // Soft spotlight that follows the pointer.
+    const fine = window.matchMedia("(pointer: fine)").matches;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (fine && !reduced) {
+      let queued = false;
+      let px = 0, py = 0;
+      window.addEventListener("pointermove", (e) => {
+        px = e.clientX; py = e.clientY;
+        if (!queued) {
+          queued = true;
+          requestAnimationFrame(() => {
+            document.documentElement.style.setProperty("--x", px + "px");
+            document.documentElement.style.setProperty("--y", py + "px");
+            queued = false;
+          });
+        }
+      }, { passive: true });
+    }
+
+    // Drifting star dust.
+    if (!reduced) {
+      const dust = document.getElementById("dust");
+      const frag = document.createDocumentFragment();
+      for (let i = 0; i < 46; i++) {
+        const s = document.createElement("i");
+        s.style.left = (Math.random() * 100).toFixed(2) + "%";
+        s.style.top = (Math.random() * 100).toFixed(2) + "%";
+        s.style.setProperty("--dur", (4 + Math.random() * 7).toFixed(2) + "s");
+        s.style.setProperty("--delay", (-Math.random() * 12).toFixed(2) + "s");
+        s.style.setProperty("--o", (0.2 + Math.random() * 0.55).toFixed(2));
+        frag.appendChild(s);
+      }
+      dust.appendChild(frag);
+    }
+  </script>
+</body>
+</html>
